@@ -24,6 +24,12 @@ should say, choose how it looks, and export it as a PNG or an SVG. The codes
 you make are kept in a library inside the app, each with a title and a
 description, so you can find one again, change it and export it once more.
 
+There are tons of free QR code generators online. The nice ones have the features
+this one has. The difference is this one runs locally, doesn't send anything out
+to the internet, doesn't display ads, and it will never nag you to buy anything.
+
+Enjoy!
+
 ## Features
 
 - **Seven kinds of content.** A web address, plain text, a Wi-Fi network, a
