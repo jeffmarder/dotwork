@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Jeff Marder
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dotwork"
+version = "0.0.1"
+description = "Design QR codes with your own shapes, colors and logo, and keep them in a library."
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# PySide6 is deliberately not listed: install it from your distribution.
+# PyPI wheels bundle their own Qt and cannot load the system KDE platform
+# theme, so Breeze colors, fonts and dark mode break. libqrencode is a
+# system library, loaded at run time.
+dependencies = []
+
+[project.scripts]
+dotwork = "dotwork.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dotwork = ["qml/*.qml", "qml/qmldir"]
+
+[tool.uv]
+# The environment borrows PySide6 from the system (see above), so it has to be
+# built on the system's Python, never one uv downloads. Create it once with
+#   uv venv --system-site-packages
+# and uv keeps using it. A plain `uv sync` in a checkout without .venv makes
+# an environment that cannot see PySide6.
+python-preference = "only-system"

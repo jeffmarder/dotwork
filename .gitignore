@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Jeff Marder
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+.venv/
+__pycache__/
+*.pyc
+dist/
+*.egg-info/
+build/
+
+# Scratch output from the tools (contact sheets, test renders)
+local/
+
+# Notes between the developer and their coding agent (not published)
+docs/private/

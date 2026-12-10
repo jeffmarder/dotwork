@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Jeff Marder
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+Name=Dotwork
+GenericName=QR Code Designer
+Comment=Design QR codes with your own shapes, colors and logo
+Exec=dotwork
+Icon=io.github.jeffmarder.Dotwork
+Terminal=false
+StartupNotify=true
+Categories=Qt;KDE;Graphics;2DGraphics;
+Keywords=qr;qrcode;barcode;code;wifi;vcard;logo;
