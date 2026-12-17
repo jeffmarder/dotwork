@@ -92,6 +92,31 @@ Use your distribution's PySide6, not the PyPI wheel: the wheel bundles its own
 Qt and cannot use the KDE platform theme, so Breeze colors, fonts and dark
 mode would not apply.
 
+## Installing
+
+**NixOS:** the repository is a flake with a package. Try it without installing
+anything:
+
+```sh
+nix run github:jeffmarder/dotwork -- --sample
+```
+
+To install it, add the flake as an input and the package to your packages:
+
+```nix
+{
+  inputs.dotwork = {
+    url = "github:jeffmarder/dotwork";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  # in a NixOS configuration:
+  environment.systemPackages = [ inputs.dotwork.packages.${pkgs.stdenv.hostPlatform.system}.dotwork ];
+}
+```
+
+`nix flake check` builds the package and runs the tests.
+
 ## Running from source
 
 From a checkout:
