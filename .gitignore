@@ -13,3 +13,7 @@ local/
 
 # Notes between the developer and their coding agent (not published)
 docs/private/
+
+# Output links from nix build
+/result
+/result-*

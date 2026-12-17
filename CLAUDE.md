@@ -77,6 +77,11 @@ tools/screenshots.sh
 
 # The README's pictures are three of those, copied by hand when the window changes:
 # colors-light -> docs/images/editor.png, library-dark -> library.png, shapes-light -> shapes.png
+
+# The Nix package (packaging/nix/package.nix): builds it, runs all tests in the sandbox
+# and fails if any is skipped (about a minute). The command lands in result/bin/dotwork.
+# Nix only sees files Git knows about: `git add` a new file before building.
+nix build .#dotwork
 ```
 
 Add each new command here when it first works, with what it does and how long it takes.
